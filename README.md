@@ -38,25 +38,86 @@ Proyek menyediakan dua implementasi yang hasilnya dapat dibandingkan:
 
 ## Cuplikan Antarmuka
 
+Galeri berikut memperlihatkan tampilan aplikasi di browser. Setiap gambar menunjukkan alur
+penggunaan yang berbeda, dari simulasi biasa sampai tracing NFA dan pengujian beberapa string.
+
 <div align="center">
   <img src="docs/screenshots/web_light_full.png" alt="Tampilan penuh Automata Engine dalam tema terang" width="82%">
+  <br><em>Tampilan penuh dalam tema terang: pemilihan mesin, diagram, simulasi, dan tabel transisi.</em>
 </div>
 
 <table>
   <tr>
-    <td align="center"><strong>Simulasi DFA — diterima</strong><br><img src="docs/screenshots/web_dfa_accept.png" alt="Simulasi DFA yang diterima" width="100%"></td>
-    <td align="center"><strong>Simulasi DFA — ditolak</strong><br><img src="docs/screenshots/web_dfa_dead.png" alt="Simulasi DFA yang masuk dead state" width="100%"></td>
+    <td align="center"><strong>Simulasi DFA — diterima</strong><br>String sesuai pola mesin dan mencapai state akhir.<br><img src="docs/screenshots/web_dfa_accept.png" alt="Simulasi DFA yang diterima" width="100%"></td>
+    <td align="center"><strong>Simulasi DFA — ditolak</strong><br>Tracing menunjukkan transisi yang tidak tersedia menuju dead state.<br><img src="docs/screenshots/web_dfa_dead.png" alt="Simulasi DFA yang masuk dead state" width="100%"></td>
   </tr>
   <tr>
-    <td align="center"><strong>Tracing ε-NFA</strong><br><img src="docs/screenshots/web_nfa_eps.png" alt="Tracing epsilon-NFA" width="100%"></td>
-    <td align="center"><strong>Uji massal</strong><br><img src="docs/screenshots/web_batch.png" alt="Hasil uji massal" width="100%"></td>
+    <td align="center"><strong>Tracing ε-NFA</strong><br>Himpunan state aktif diperbarui dengan ε-closure pada tiap langkah.<br><img src="docs/screenshots/web_nfa_eps.png" alt="Tracing epsilon-NFA" width="100%"></td>
+    <td align="center"><strong>Uji massal</strong><br>Beberapa string diuji sekaligus dan dirangkum dalam tabel hasil.<br><img src="docs/screenshots/web_batch.png" alt="Hasil uji massal" width="100%"></td>
   </tr>
 </table>
 
+## Cuplikan Command Line (CLI)
+
+Selain antarmuka browser, proyek dapat digunakan dari terminal melalui CLI Python. Contoh di
+bawah ini menunjukkan keluaran perintah utama: melihat definisi mesin, menjalankan simulasi,
+mengonversi NFA, meminimalkan DFA, dan memeriksa suite pengujian.
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>Informasi mesin dan tabel transisi</strong><br>
+      Perintah <code>info</code> menampilkan definisi formal <code>Q, Σ, q₀, F</code> dan tabel δ.
+      Tanda panah menunjukkan state awal, tanda bintang menunjukkan state akhir, dan ∅ menandai
+      transisi yang belum didefinisikan.<br>
+      <img src="docs/screenshots/cli_info_serial.png" alt="CLI menampilkan informasi dan tabel transisi DFA nomor seri" width="100%">
+    </td>
+    <td align="center">
+      <strong>Simulasi string yang diterima</strong><br>
+      Perintah <code>run</code> menampilkan perpindahan state per karakter. Contoh nomor seri
+      berakhir di state final sehingga hasilnya diterima.<br>
+      <img src="docs/screenshots/cli_run_serial_ok.png" alt="CLI menjalankan string nomor seri yang diterima" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Simulasi string yang ditolak</strong><br>
+      Contoh vending machine menunjukkan input yang mencapai transisi tak terdefinisi, alasan
+      penolakan, dan posisi simbol yang menyebabkan mesin masuk dead state.<br>
+      <img src="docs/screenshots/cli_run_vending_dead.png" alt="CLI menolak input vending machine karena dead state" width="100%">
+    </td>
+    <td align="center">
+      <strong>Simulasi ε-NFA</strong><br>
+      Keluaran NFA memperlihatkan kumpulan state aktif, termasuk ε-closure, bukan hanya satu
+      state seperti pada DFA.<br>
+      <img src="docs/screenshots/cli_run_nfa_eps.png" alt="CLI menjalankan simulasi epsilon-NFA" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Konversi NFA → DFA</strong><br>
+      Hasil subset construction menampilkan state DFA sebagai himpunan state NFA dan tabel
+      transisi mesin hasil konversi.<br>
+      <img src="docs/screenshots/cli_convert.png" alt="CLI menampilkan hasil konversi NFA ke DFA" width="100%">
+    </td>
+    <td align="center">
+      <strong>Minimisasi DFA</strong><br>
+      Laporan menunjukkan state tak terjangkau, pasangan yang ekuivalen, kelas penggabungan,
+      serta tabel DFA minimal.<br>
+      <img src="docs/screenshots/cli_minimize.png" alt="CLI menampilkan laporan minimisasi DFA" width="100%">
+    </td>
+  </tr>
+</table>
+
+Screenshot ini adalah contoh hasil CLI yang sudah disimpan di repository. Untuk mencoba sendiri,
+jalankan perintah pada bagian [Command Line (Python)](#command-line-python) dari root proyek.
+
 ## Diagram Otomata
 
-Gambar di bawah menggunakan path relatif terhadap root repository, sehingga tetap tampil pada
-README GitHub setelah seluruh folder proyek ikut diunggah.
+Diagram menjelaskan struktur dan perilaku mesin secara visual. Gambar arsitektur menunjukkan
+komponen proyek, flowchart menunjukkan alur pemrosesan, sedangkan dua diagram terakhir
+memperlihatkan hasil konversi NFA dan minimisasi DFA. Semua gambar menggunakan path relatif ke
+root repository sehingga dapat ditampilkan GitHub.
 
 <table>
   <tr>
@@ -71,6 +132,8 @@ README GitHub setelah seluruh folder proyek ikut diunggah.
 
 ## Contoh Mesin
 
+Setiap konfigurasi berikut dapat langsung dipilih pada UI atau diberikan sebagai argumen CLI.
+Contoh-contoh ini mencakup validasi pola, pemrosesan input berulang, NFA, dan transformasi DFA.
 | Konfigurasi | Jenis | Bahasa / perilaku |
 |---|---|---|
 | `serial_number.json` | DFA | Nomor seri `LL-DDDD-L`, misalnya `UH-2026-A` |
@@ -84,6 +147,9 @@ README GitHub setelah seluruh folder proyek ikut diunggah.
 ## Mulai Menggunakan
 
 ### Persyaratan
+
+Bagian ini membedakan kebutuhan untuk menjalankan aplikasi dari kebutuhan untuk pengujian atau
+pembuatan ulang aset dokumentasi.
 
 - **Python 3.8 atau lebih baru** untuk web server, CLI, dan pengujian Python.
 - Browser modern untuk antarmuka web.
@@ -103,6 +169,7 @@ Node.js hanya dibutuhkan bila ingin menjalankan pengujian JavaScript.
 
 ### Windows
 
+Launcher Windows membantu menjalankan server tanpa perlu mengetik perintah di terminal.
 Klik dua kali [`start.bat`](start.bat) di folder proyek. File ini mencari Python melalui perintah
 `py -3` atau `python`, lalu menjalankan server dan meminta browser membuka
 `http://127.0.0.1:8000`. Jendela terminal server harus tetap terbuka selama aplikasi digunakan;
@@ -143,7 +210,8 @@ engine JavaScript; pilihan engine Python/API tersedia saat server dijalankan.
 
 ## Command Line (Python)
 
-Contoh perintah dari root repository:
+CLI berguna untuk menjalankan mesin tanpa browser dan untuk mengekspor hasil konversi atau diagram.
+Jalankan semua contoh berikut dari **root repository** agar path `config/...` terbaca:
 
 ```bash
 # Informasi mesin dan tabel transisi
@@ -170,8 +238,26 @@ python python/cli.py interactive
 ```
 
 Kode keluar perintah `run`: `0` diterima, `2` ditolak, dan `1` kesalahan konfigurasi/pemakaian.
+Gunakan `info` untuk memeriksa konfigurasi, `run` untuk satu string, `batch` untuk input per
+baris, `convert`/`minimize` untuk transformasi mesin, dan `interactive` untuk mencoba beberapa
+masukan dalam satu sesi terminal.
+
+### Screenshot hasil pengujian CLI
+
+Gambar berikut menunjukkan keluaran aktual suite pengujian di terminal. Kasus individual
+menampilkan status LULUS/GAGAL, sedangkan bagian ekuivalensi membandingkan bahasa mesin asal dan
+hasil konversi/minimisasi untuk string hingga panjang 8.
+
+<div align="center">
+  <img src="docs/screenshots/cli_tests.png" alt="Hasil seluruh kasus dan uji ekuivalensi Automata Engine di CLI" width="90%">
+  <br><em>30/30 kasus uji dan 3/3 uji ekuivalensi lulus.</em>
+</div>
 
 ## Pengujian
+
+Jalankan tes dari root proyek setelah memastikan Python tersedia. Pengujian JavaScript bersifat
+opsional dan memerlukan Node.js. Keduanya menggunakan kumpulan kasus masukan yang sama agar hasil
+Python dan JavaScript dapat dibandingkan.
 
 Jalankan dari root repository:
 
@@ -184,6 +270,10 @@ Suite menguji 30 contoh masukan, ekuivalensi bahasa untuk konversi/minimisasi (s
 dengan panjang ≤ 8), serta validasi konfigurasi dan masukan tidak valid.
 
 ## Format Konfigurasi JSON
+
+Konfigurasi adalah representasi mesin yang dibaca engine saat berjalan. Contoh berikut
+memperlihatkan DFA sederhana dengan kelas simbol; komentar penjelas tersedia pada daftar aturan
+di bawahnya karena JSON tidak mengizinkan komentar di dalam berkas.
 
 Contoh konfigurasi DFA yang valid:
 
@@ -217,6 +307,9 @@ Contoh konfigurasi DFA yang valid:
 
 ## Hasil Simulasi
 
+Kode berikut menjelaskan alasan engine menerima atau menolak sebuah string. Untuk kasus penolakan,
+UI dan CLI juga menampilkan posisi simbol yang bermasalah jika relevan.
+
 | Kode | Arti |
 |---|---|
 | `ACCEPTED` | Seluruh input terbaca dan mesin berakhir di state akhir. |
@@ -226,7 +319,8 @@ Contoh konfigurasi DFA yang valid:
 
 ## API Lokal
 
-Server menyediakan endpoint berikut untuk UI:
+Saat server aktif, UI dapat memilih engine Python melalui API lokal. Endpoint berikut juga
+tersedia untuk integrasi atau pemeriksaan manual:
 
 | Method | Endpoint | Kegunaan |
 |---|---|---|
@@ -239,6 +333,9 @@ Server menyediakan endpoint berikut untuk UI:
 Server hanya bind ke `127.0.0.1` secara default.
 
 ## Struktur Repository
+
+Folder penting repository dirangkum di bawah agar mudah menemukan kode, konfigurasi, aset gambar,
+dan berkas pengujian.
 
 ```text
 .
