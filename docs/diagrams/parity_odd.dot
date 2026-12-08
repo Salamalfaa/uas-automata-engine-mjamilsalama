@@ -1,0 +1,13 @@
+digraph M {
+  rankdir=LR; bgcolor="white"; pad=0.2; nodesep=0.45; ranksep=0.55;
+  node [fontname="Helvetica", fontsize=13, shape=circle, style=filled, fillcolor="#EFF6FF", color="#1E3A8A", penwidth=1.6, fixedsize=false];
+  edge [fontname="Helvetica", fontsize=12, color="#334155", arrowsize=0.8];
+  __start [shape=point, width=0.12, color="#1E3A8A", label=""];
+  "Even";
+  "Odd" [shape=doublecircle, fillcolor="#DCFCE7"];
+  __start -> "Even";
+  "Even" -> "Even" [label="0"];
+  "Even" -> "Odd" [label="1"];
+  "Odd" -> "Odd" [label="0"];
+  "Odd" -> "Even" [label="1"];
+}

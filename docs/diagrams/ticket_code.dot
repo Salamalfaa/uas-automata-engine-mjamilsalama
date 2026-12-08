@@ -1,0 +1,24 @@
+digraph M {
+  rankdir=TB; bgcolor="white"; pad=0.2; nodesep=0.45; ranksep=0.55;
+  node [fontname="Helvetica", fontsize=13, shape=circle, style=filled, fillcolor="#EFF6FF", color="#1E3A8A", penwidth=1.6, fixedsize=false];
+  edge [fontname="Helvetica", fontsize=12, color="#334155", arrowsize=0.8];
+  __start [shape=point, width=0.12, color="#1E3A8A", label=""];
+  "t0";
+  "t1";
+  "t2";
+  "t3";
+  "t4";
+  "t5" [shape=doublecircle, fillcolor="#DCFCE7"];
+  "t6" [shape=doublecircle, fillcolor="#DCFCE7"];
+  "t7" [shape=doublecircle, fillcolor="#DCFCE7"];
+  __start -> "t0";
+  { rank=same; __start; "t0"; "t1"; "t2"; "t3"; }
+  { rank=same; "t4"; "t5"; "t6"; "t7"; }
+  "t0" -> "t1" [label="T"];
+  "t1" -> "t2" [label="K"];
+  "t2" -> "t3" [label="T"];
+  "t3" -> "t4" [label="0-9"];
+  "t4" -> "t5" [label="0-9"];
+  "t5" -> "t6" [label="0-9"];
+  "t6" -> "t7" [label="0-9"];
+}

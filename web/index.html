@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automata Engine — Simulator DFA / NFA</title>
+<link href="bootstrap.min.css" rel="stylesheet">
+<link href="tailwind.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+
+<header class="topbar">
+  <div class="brand flex items-center gap-3">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="9" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="16" r="2.4" fill="currentColor"/><path d="M14 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h1>Automata Engine</h1>
+      <p>Simulator DFA / NFA berbasis konfigurasi JSON</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="seg" id="engineSeg" hidden title="Pilih mesin eksekusi">
+      <button data-engine="js" class="on">JavaScript</button>
+      <button data-engine="py">Python</button>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Ganti tema">◐</button>
+  </div>
+</header>
+
+<main class="grid">
+  <!-- ============ Kolom kiri ============ -->
+  <section class="col-left">
+    <article class="card">
+      <h2><span class="dot"></span>Mesin</h2>
+      <label class="lbl" for="machineSel">Pilih mesin contoh</label>
+      <select id="machineSel"></select>
+      <p class="muted small" id="machineDesc"></p>
+      <div class="btn-row">
+        <label class="btn ghost" for="fileInput">⬆ Muat JSON</label>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+        <button class="btn ghost" id="downloadBtn">⬇ Unduh</button>
+        <button class="btn ghost" id="editToggle">{ } Editor</button>
+      </div>
+      <div class="drop" id="dropZone">atau seret &amp; lepas berkas <code>.json</code> di sini</div>
+      <div id="editorWrap" hidden>
+        <textarea id="editor" spellcheck="false"></textarea>
+        <div class="btn-row"><button class="btn primary" id="applyBtn">Terapkan konfigurasi</button></div>
+      </div>
+      <div class="alert" id="configError" hidden></div>
+    </article>
+
+    <article class="card">
+      <h2><span class="dot"></span>Definisi Formal <span class="chip" id="typeChip">DFA</span></h2>
+      <div class="tuple">
+        <div><b>M</b> = (Q, Σ, δ, q<sub>0</sub>, F)</div>
+        <div><b>Q</b> = <span id="fQ"></span></div>
+        <div><b>Σ</b> = <span id="fS"></span></div>
+        <div><b>q<sub>0</sub></b> = <span id="fQ0"></span></div>
+        <div><b>F</b> = <span id="fF"></span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2><span class="dot"></span>Alat Otomata</h2>
+      <p class="muted small">Konversi dan reduksi sesuai materi FSA.</p>
+      <div class="btn-row">
+        <button class="btn ghost" id="toDfaBtn">NFA → DFA</button>
+        <button class="btn ghost" id="minBtn">Minimisasi DFA</button>
+      </div>
+      <div id="toolOut" class="tool-out" hidden></div>
+    </article>
+  </section>
+
+  <!-- ============ Kolom kanan ============ -->
+  <section class="col-right">
+    <article class="card">
+      <h2><span class="dot"></span>Diagram Transisi
+        <span class="legend d-flex items-center gap-2"><i class="lg start"></i>awal <i class="lg final"></i>akhir <i class="lg act"></i>aktif</span></h2>
+      <div id="diagram" class="diagram"></div>
+      <p class="muted small">Transisi yang tidak digambar menuju <b>dead state ∅</b> (string langsung ditolak).</p>
+    </article>
+
+    <article class="card">
+      <h2><span class="dot"></span>Simulasi &amp; Penelusuran (Tracing)</h2>
+      <div class="sim-row">
+        <input id="wordInput" type="text" placeholder="Ketik string masukan, mis. UH-2026-A" autocomplete="off" spellcheck="false">
+        <button class="btn primary" id="runBtn">Jalankan ▶</button>
+      </div>
+      <div class="quick" id="quick"></div>
+      <div id="tape" class="tape"></div>
+      <div class="ctl">
+        <button class="btn ghost sm" id="firstBtn" title="Awal">⏮</button>
+        <button class="btn ghost sm" id="prevBtn" title="Mundur">◀</button>
+        <button class="btn ghost sm" id="playBtn" title="Putar otomatis">▶ Putar</button>
+        <button class="btn ghost sm" id="nextBtn" title="Maju">▶</button>
+        <button class="btn ghost sm" id="lastBtn" title="Akhir">⏭</button>
+        <span class="muted small" id="stepInfo"></span>
+      </div>
+      <div id="verdict" class="verdict" hidden></div>
+      <div class="table-wrap"><table id="traceTable" class="tbl"></table></div>
+    </article>
+  </section>
+
+  <!-- ============ Bawah ============ -->
+  <section class="col-wide">
+    <article class="card">
+      <h2><span class="dot"></span>Tabel Transisi δ</h2>
+      <div class="table-wrap"><table id="deltaTable" class="tbl delta"></table></div>
+      <p class="muted small">→ state awal &nbsp; * state akhir &nbsp; ∅ transisi tak terdefinisi</p>
+    </article>
+    <article class="card">
+      <h2><span class="dot"></span>Uji Massal (Batch)</h2>
+      <textarea id="batchInput" class="batch" spellcheck="false" placeholder="Satu string per baris. Baris kosong = string kosong (ε)."></textarea>
+      <div class="btn-row"><button class="btn primary" id="batchBtn">Uji semua</button><span class="muted small" id="batchSum"></span></div>
+      <div class="table-wrap"><table id="batchTable" class="tbl"></table></div>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">Automata Engine · Proyek UAS Teori Bahasa &amp; Otomata · Universitas Hasyim Asy'ari</footer>
+<div id="toast" class="toast" hidden></div>
+
+<script src="samples.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

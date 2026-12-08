@@ -1,0 +1,19 @@
+{
+  "name": "Validasi Kode Tiket",
+  "description": "Format TKT diikuti 2 sampai 4 digit, contoh TKT123. Lebih dari 4 digit memicu dead state.",
+  "type": "DFA",
+  "classes": { "D": ["0-9"] },
+  "alphabet": ["T", "K", "@D"],
+  "states": ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7"],
+  "start": "t0",
+  "accept": ["t5", "t6", "t7"],
+  "transitions": {
+    "t0": { "T": "t1" },
+    "t1": { "K": "t2" },
+    "t2": { "T": "t3" },
+    "t3": { "@D": "t4" },
+    "t4": { "@D": "t5" },
+    "t5": { "@D": "t6" },
+    "t6": { "@D": "t7" }
+  }
+}

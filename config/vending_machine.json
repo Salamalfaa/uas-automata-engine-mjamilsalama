@@ -1,0 +1,15 @@
+{
+  "name": "Vending Machine (harga Rp3.000)",
+  "description": "Simbol 1 = koin Rp1.000, 2 = koin Rp2.000, P = tombol beli. Barang keluar bila total minimal Rp3.000 saat P ditekan.",
+  "type": "DFA",
+  "alphabet": ["1", "2", "P"],
+  "states": ["s0", "s1", "s2", "s3", "s4"],
+  "start": "s0",
+  "accept": ["s4"],
+  "transitions": {
+    "s0": { "1": "s1", "2": "s2" },
+    "s1": { "1": "s2", "2": "s3" },
+    "s2": { "1": "s3", "2": "s3" },
+    "s3": { "1": "s3", "2": "s3", "P": "s4" }
+  }
+}

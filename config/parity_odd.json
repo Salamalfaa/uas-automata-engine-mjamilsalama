@@ -1,0 +1,13 @@
+{
+  "name": "Pariti Ganjil (materi FSA)",
+  "description": "Menerima string biner dengan jumlah angka 1 ganjil. Contoh materi: 1101 diterima, 101 ditolak.",
+  "type": "DFA",
+  "alphabet": ["0", "1"],
+  "states": ["Even", "Odd"],
+  "start": "Even",
+  "accept": ["Odd"],
+  "transitions": {
+    "Even": { "0": "Even", "1": "Odd" },
+    "Odd": { "0": "Odd", "1": "Even" }
+  }
+}

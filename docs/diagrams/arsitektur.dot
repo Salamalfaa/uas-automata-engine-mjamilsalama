@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.25; nodesep=0.35; ranksep=0.7; compound=true;
+  node [fontname="Helvetica", fontsize=13, shape=box, style="rounded,filled", fillcolor="#EFF6FF", color="#1E3A8A", penwidth=1.4, margin="0.18,0.10"];
+  edge [fontname="Helvetica", fontsize=11, color="#334155", arrowsize=0.8];
+
+  subgraph cluster_cfg { label="Berkas Konfigurasi Eksternal (config/*.json)"; fontname="Helvetica-Bold"; fontsize=13; color="#94A3B8"; style="rounded,dashed";
+    cfg1 [label="serial_number.json\nticket_code.json\nvending_machine.json", fillcolor="#FEF9C3", color="#A16207"];
+    cfg2 [label="parity_odd.json\nnfa_ends_01.json\nnfa_epsilon.json\nredundant_dfa.json", fillcolor="#FEF9C3", color="#A16207"];
+  }
+  subgraph cluster_core { label="Automata Engine (inti)"; fontname="Helvetica-Bold"; fontsize=13; color="#1E3A8A"; style="rounded";
+    load [label="Loader & Validator\n(parse JSON, cek Q, Σ, δ, q0, F)"];
+    core [label="Automaton\nδ, ε-closure, step(), run()\n→ trace + verdict", fillcolor="#DBEAFE"];
+    tools [label="Alat Otomata\nNFA→DFA (subset)\nMinimisasi DFA\nEkspor DOT", fillcolor="#E0E7FF"];
+    load -> core [label="objek mesin"];
+    core -> tools;
+  }
+  subgraph cluster_ui { label="Antarmuka"; fontname="Helvetica-Bold"; fontsize=13; color="#15803D"; style="rounded";
+    cli [label="Python CLI\ncli.py / run_tests.py", fillcolor="#DCFCE7", color="#15803D"];
+    srv [label="server.py\nREST API (stdlib)", fillcolor="#DCFCE7", color="#15803D"];
+    web [label="Web UI\nengine.js + app.js", fillcolor="#DCFCE7", color="#15803D"];
+    srv -> web [label="/api/*", dir=both];
+  }
+  cfg1 -> load [lhead=cluster_core]; cfg2 -> load [lhead=cluster_core];
+  core -> cli [label="Python", ltail=cluster_core];
+  core -> srv;
+  core -> web [label="JavaScript\n(mesin kembar)", style=dashed];
+}

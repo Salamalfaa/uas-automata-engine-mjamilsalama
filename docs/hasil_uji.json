@@ -1,0 +1,479 @@
+{
+  "cases": [
+    {
+      "id": "T01",
+      "machine": "serial_number.json",
+      "category": "Valid (Normal)",
+      "input": "UH-2026-A",
+      "expected": "ACCEPTED",
+      "note": "Format nomor seri sah",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "q9"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T02",
+      "machine": "serial_number.json",
+      "category": "Valid (Batas nilai)",
+      "input": "AB-0000-Z",
+      "expected": "ACCEPTED",
+      "note": "Digit terkecil dan huruf terakhir alfabet",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "q9"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T03",
+      "machine": "serial_number.json",
+      "category": "Invalid (Pola Salah)",
+      "input": "UH-202-A",
+      "expected": "REJECTED_DEAD_STATE",
+      "note": "Hanya 3 digit; strip muncul di q6",
+      "actual": "REJECTED_DEAD_STATE",
+      "accepted": false,
+      "position": 7,
+      "final": [],
+      "passed": true
+    },
+    {
+      "id": "T04",
+      "machine": "serial_number.json",
+      "category": "Invalid (State Akhir)",
+      "input": "UH-2026-",
+      "expected": "REJECTED_NON_FINAL",
+      "note": "String berhenti di q8 (bukan state akhir)",
+      "actual": "REJECTED_NON_FINAL",
+      "accepted": false,
+      "position": null,
+      "final": [
+        "q8"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "machine": "serial_number.json",
+      "category": "Edge Case (Kosong)",
+      "input": "",
+      "expected": "REJECTED_NON_FINAL",
+      "note": "ε ∉ L karena q0 ∉ F",
+      "actual": "REJECTED_NON_FINAL",
+      "accepted": false,
+      "position": null,
+      "final": [
+        "q0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T06",
+      "machine": "serial_number.json",
+      "category": "Edge Case (Karakter Asing)",
+      "input": "uh-2026-A",
+      "expected": "REJECTED_ILLEGAL_SYMBOL",
+      "note": "Huruf kecil bukan anggota Σ",
+      "actual": "REJECTED_ILLEGAL_SYMBOL",
+      "accepted": false,
+      "position": 1,
+      "final": [
+        "q0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T07",
+      "machine": "serial_number.json",
+      "category": "Edge Case (Batas Panjang)",
+      "input": "UH-2026-AB",
+      "expected": "REJECTED_DEAD_STATE",
+      "note": "Karakter berlebih setelah state akhir q9",
+      "actual": "REJECTED_DEAD_STATE",
+      "accepted": false,
+      "position": 10,
+      "final": [],
+      "passed": true
+    },
+    {
+      "id": "T08",
+      "machine": "ticket_code.json",
+      "category": "Valid (Batas Minimum)",
+      "input": "TKT12",
+      "expected": "ACCEPTED",
+      "note": "2 digit (minimum)",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "t5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T09",
+      "machine": "ticket_code.json",
+      "category": "Valid (Batas Maksimum)",
+      "input": "TKT1234",
+      "expected": "ACCEPTED",
+      "note": "4 digit (maksimum)",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "t7"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T10",
+      "machine": "ticket_code.json",
+      "category": "Edge Case (Batas Panjang)",
+      "input": "TKT12345",
+      "expected": "REJECTED_DEAD_STATE",
+      "note": "5 digit: t7 tidak punya transisi digit",
+      "actual": "REJECTED_DEAD_STATE",
+      "accepted": false,
+      "position": 8,
+      "final": [],
+      "passed": true
+    },
+    {
+      "id": "T11",
+      "machine": "ticket_code.json",
+      "category": "Invalid (State Akhir)",
+      "input": "TKT1",
+      "expected": "REJECTED_NON_FINAL",
+      "note": "Baru 1 digit (t4 bukan state akhir)",
+      "actual": "REJECTED_NON_FINAL",
+      "accepted": false,
+      "position": null,
+      "final": [
+        "t4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T12",
+      "machine": "ticket_code.json",
+      "category": "Invalid (Pola Salah)",
+      "input": "TTK12",
+      "expected": "REJECTED_DEAD_STATE",
+      "note": "Urutan prefiks salah",
+      "actual": "REJECTED_DEAD_STATE",
+      "accepted": false,
+      "position": 2,
+      "final": [],
+      "passed": true
+    },
+    {
+      "id": "T13",
+      "machine": "ticket_code.json",
+      "category": "Edge Case (Karakter Asing)",
+      "input": "TKT 123",
+      "expected": "REJECTED_ILLEGAL_SYMBOL",
+      "note": "Spasi bukan anggota Σ",
+      "actual": "REJECTED_ILLEGAL_SYMBOL",
+      "accepted": false,
+      "position": 4,
+      "final": [
+        "t3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T14",
+      "machine": "vending_machine.json",
+      "category": "Valid (Normal)",
+      "input": "12P",
+      "expected": "ACCEPTED",
+      "note": "Rp1.000 + Rp2.000 lalu beli",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "s4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T15",
+      "machine": "vending_machine.json",
+      "category": "Valid (Kompleks)",
+      "input": "1112P",
+      "expected": "ACCEPTED",
+      "note": "Koin berulang, kelebihan bayar diterima",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "s4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T16",
+      "machine": "vending_machine.json",
+      "category": "Invalid (Uang Kurang)",
+      "input": "11P",
+      "expected": "REJECTED_DEAD_STATE",
+      "note": "Total Rp2.000 < Rp3.000, tombol P tak terdefinisi",
+      "actual": "REJECTED_DEAD_STATE",
+      "accepted": false,
+      "position": 3,
+      "final": [],
+      "passed": true
+    },
+    {
+      "id": "T17",
+      "machine": "vending_machine.json",
+      "category": "Invalid (State Akhir)",
+      "input": "12",
+      "expected": "REJECTED_NON_FINAL",
+      "note": "Uang cukup tetapi belum menekan P",
+      "actual": "REJECTED_NON_FINAL",
+      "accepted": false,
+      "position": null,
+      "final": [
+        "s3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T18",
+      "machine": "vending_machine.json",
+      "category": "Edge Case (Tekan Ganda)",
+      "input": "12PP",
+      "expected": "REJECTED_DEAD_STATE",
+      "note": "s4 tidak punya transisi keluar",
+      "actual": "REJECTED_DEAD_STATE",
+      "accepted": false,
+      "position": 4,
+      "final": [],
+      "passed": true
+    },
+    {
+      "id": "T19",
+      "machine": "parity_odd.json",
+      "category": "Valid (Materi)",
+      "input": "1101",
+      "expected": "ACCEPTED",
+      "note": "Contoh materi FSA: tiga angka 1",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "Odd"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T20",
+      "machine": "parity_odd.json",
+      "category": "Invalid (Materi)",
+      "input": "101",
+      "expected": "REJECTED_NON_FINAL",
+      "note": "Contoh materi FSA: dua angka 1",
+      "actual": "REJECTED_NON_FINAL",
+      "accepted": false,
+      "position": null,
+      "final": [
+        "Even"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T21",
+      "machine": "parity_odd.json",
+      "category": "Edge Case (Kosong)",
+      "input": "",
+      "expected": "REJECTED_NON_FINAL",
+      "note": "Nol angka 1 (genap)",
+      "actual": "REJECTED_NON_FINAL",
+      "accepted": false,
+      "position": null,
+      "final": [
+        "Even"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T22",
+      "machine": "nfa_ends_01.json",
+      "category": "Valid NFA (Materi)",
+      "input": "00101",
+      "expected": "ACCEPTED",
+      "note": "Contoh materi: himpunan akhir {q0,q2}",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "q0",
+        "q2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T23",
+      "machine": "nfa_ends_01.json",
+      "category": "Valid NFA (Minimum)",
+      "input": "01",
+      "expected": "ACCEPTED",
+      "note": "String terpendek dalam L",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "q0",
+        "q2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T24",
+      "machine": "nfa_ends_01.json",
+      "category": "Invalid NFA",
+      "input": "0110",
+      "expected": "REJECTED_NON_FINAL",
+      "note": "Tidak berakhiran 01",
+      "actual": "REJECTED_NON_FINAL",
+      "accepted": false,
+      "position": null,
+      "final": [
+        "q0",
+        "q1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T25",
+      "machine": "nfa_ends_01.json",
+      "category": "Edge Case NFA (Karakter Asing)",
+      "input": "012",
+      "expected": "REJECTED_ILLEGAL_SYMBOL",
+      "note": "Simbol 2 ∉ Σ",
+      "actual": "REJECTED_ILLEGAL_SYMBOL",
+      "accepted": false,
+      "position": 3,
+      "final": [
+        "q0",
+        "q2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T26",
+      "machine": "nfa_epsilon.json",
+      "category": "Valid ε-NFA",
+      "input": "ab",
+      "expected": "ACCEPTED",
+      "note": "Lewat cabang q2 (ε-move)",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "q3",
+        "q4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T27",
+      "machine": "nfa_epsilon.json",
+      "category": "Valid ε-NFA",
+      "input": "aaab",
+      "expected": "ACCEPTED",
+      "note": "a·a*·b",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "q4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T28",
+      "machine": "nfa_epsilon.json",
+      "category": "Valid ε-NFA",
+      "input": "abbb",
+      "expected": "ACCEPTED",
+      "note": "a·b*·b",
+      "actual": "ACCEPTED",
+      "accepted": true,
+      "position": null,
+      "final": [
+        "q3",
+        "q4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "T29",
+      "machine": "nfa_epsilon.json",
+      "category": "Invalid ε-NFA (Pola Salah)",
+      "input": "aabb",
+      "expected": "REJECTED_DEAD_STATE",
+      "note": "Campuran a* dan b* tidak dikenali",
+      "actual": "REJECTED_DEAD_STATE",
+      "accepted": false,
+      "position": 4,
+      "final": [],
+      "passed": true
+    },
+    {
+      "id": "T30",
+      "machine": "nfa_epsilon.json",
+      "category": "Invalid ε-NFA (State Akhir)",
+      "input": "a",
+      "expected": "REJECTED_NON_FINAL",
+      "note": "Himpunan {q1,q2,q3} tanpa state akhir",
+      "actual": "REJECTED_NON_FINAL",
+      "accepted": false,
+      "position": null,
+      "final": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "passed": true
+    }
+  ],
+  "equivalence": [
+    {
+      "machine": "nfa_ends_01.json",
+      "kind": "NFA→DFA",
+      "states_before": 3,
+      "states_after": 3,
+      "strings_checked": 511,
+      "accepted_count": 127,
+      "equivalent": true
+    },
+    {
+      "machine": "nfa_epsilon.json",
+      "kind": "NFA→DFA",
+      "states_before": 5,
+      "states_after": 5,
+      "strings_checked": 511,
+      "accepted_count": 13,
+      "equivalent": true
+    },
+    {
+      "machine": "redundant_dfa.json",
+      "kind": "Minimisasi",
+      "states_before": 5,
+      "states_after": 2,
+      "strings_checked": 511,
+      "accepted_count": 255,
+      "equivalent": true
+    }
+  ],
+  "passed": 30,
+  "total": 30
+}

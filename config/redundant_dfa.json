@@ -1,0 +1,16 @@
+{
+  "name": "DFA Redundan (demo minimisasi)",
+  "description": "Pariti ganjil dengan state ganda (e1≡e2, o1≡o2) dan satu state tak terjangkau (x). Minimisasi menghasilkan 2 state.",
+  "type": "DFA",
+  "alphabet": ["0", "1"],
+  "states": ["e1", "e2", "o1", "o2", "x"],
+  "start": "e1",
+  "accept": ["o1", "o2"],
+  "transitions": {
+    "e1": { "0": "e2", "1": "o1" },
+    "e2": { "0": "e1", "1": "o2" },
+    "o1": { "0": "o2", "1": "e1" },
+    "o2": { "0": "o1", "1": "e2" },
+    "x": { "0": "e1", "1": "o1" }
+  }
+}

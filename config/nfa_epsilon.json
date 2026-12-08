@@ -1,0 +1,15 @@
+{
+  "name": "ε-NFA a(a*b | b*b) (materi Bahasa Reguler)",
+  "description": "Sesuai FSA pada materi: S→aA, A→B|C, B→aB|b, C→bC|b. Memakai ε-move dari q1 ke q2 dan q3.",
+  "type": "NFA",
+  "alphabet": ["a", "b"],
+  "states": ["q0", "q1", "q2", "q3", "q4"],
+  "start": "q0",
+  "accept": ["q4"],
+  "transitions": {
+    "q0": { "a": ["q1"] },
+    "q1": { "ε": ["q2", "q3"] },
+    "q2": { "a": ["q2"], "b": ["q4"] },
+    "q3": { "b": ["q3", "q4"] }
+  }
+}

@@ -1,0 +1,27 @@
+digraph F {
+  rankdir=TB; bgcolor="white"; pad=0.25; nodesep=0.45; ranksep=0.42;
+  node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EFF6FF", color="#1E3A8A", penwidth=1.4, margin="0.16,0.08"];
+  edge [fontname="Helvetica", fontsize=11, color="#334155", arrowsize=0.8];
+  s [label="Mulai", shape=ellipse, fillcolor="#1E3A8A", fontcolor="white"];
+  a [label="Baca berkas konfigurasi JSON\n(Q, Σ, δ, q0, F)"];
+  v [label="Konfigurasi valid?", shape=diamond, fillcolor="#FEF9C3", color="#A16207"];
+  err [label="Tampilkan pesan kesalahan", fillcolor="#FEE2E2", color="#B91C1C"];
+  i [label="Terima string w (panjang n)\ncur ← ε-closure({q0});  i ← 1"];
+  c1 [label="i ≤ n ?", shape=diamond, fillcolor="#FEF9C3", color="#A16207"];
+  c2 [label="w[i] ∈ Σ ?", shape=diamond, fillcolor="#FEF9C3", color="#A16207"];
+  st [label="cur ← ε-closure( ∪ δ(s, w[i]) )\ncatat langkah ke jejak (trace)"];
+  c3 [label="cur = ∅ ?\n(dead state)", shape=diamond, fillcolor="#FEF9C3", color="#A16207"];
+  inc [label="i ← i + 1"];
+  c4 [label="cur ∩ F ≠ ∅ ?", shape=diamond, fillcolor="#FEF9C3", color="#A16207"];
+  acc [label="DITERIMA (Accepted)", shape=box, style="rounded,filled", fillcolor="#DCFCE7", color="#15803D"];
+  r1 [label="DITOLAK\n(simbol ilegal)", fillcolor="#FEE2E2", color="#B91C1C"];
+  r2 [label="DITOLAK\n(dead state)", fillcolor="#FEE2E2", color="#B91C1C"];
+  r3 [label="DITOLAK\n(berhenti di non-akhir)", fillcolor="#FEE2E2", color="#B91C1C"];
+  e [label="Selesai: tampilkan jejak & keputusan", shape=ellipse, fillcolor="#1E3A8A", fontcolor="white"];
+  s -> a -> v; v -> err [label="tidak"]; v -> i [label="ya"]; err -> e;
+  i -> c1; c1 -> c2 [label="ya"]; c1 -> c4 [label="tidak"];
+  c2 -> st [label="ya"]; c2 -> r1 [label="tidak"];
+  st -> c3; c3 -> r2 [label="ya"]; c3 -> inc [label="tidak"]; inc -> c1;
+  c4 -> acc [label="ya"]; c4 -> r3 [label="tidak"];
+  acc -> e; r1 -> e; r2 -> e; r3 -> e;
+}

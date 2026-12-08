@@ -1,0 +1,21 @@
+{
+  "name": "Validasi Nomor Seri Produk",
+  "description": "Format LL-DDDD-L, contoh UH-2026-A (2 huruf kapital, strip, 4 digit, strip, 1 huruf kapital).",
+  "type": "DFA",
+  "classes": { "L": ["A-Z"], "D": ["0-9"] },
+  "alphabet": ["@L", "@D", "-"],
+  "states": ["q0", "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9"],
+  "start": "q0",
+  "accept": ["q9"],
+  "transitions": {
+    "q0": { "@L": "q1" },
+    "q1": { "@L": "q2" },
+    "q2": { "-": "q3" },
+    "q3": { "@D": "q4" },
+    "q4": { "@D": "q5" },
+    "q5": { "@D": "q6" },
+    "q6": { "@D": "q7" },
+    "q7": { "-": "q8" },
+    "q8": { "@L": "q9" }
+  }
+}
